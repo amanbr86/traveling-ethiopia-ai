@@ -1,0 +1,14 @@
+<launch>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(find ros_gazebo)/worlds/ethiopia.world"/>
+    <arg name="paused" value="false"/>
+    <arg name="use_sim_time" value="true"/>
+    <arg name="gui" value="false"/>          <!-- Headless: no GUI -->
+    <arg name="headless" value="true"/>      <!-- Extra flag for some versions -->
+    <arg name="debug" value="false"/>
+  </include>
+
+  <node name="spawn_model" pkg="gazebo_ros" type="spawn_model"
+        args="-file $(find ros_gazebo)/models/robot_model.sdf -sdf -model three_wheel_robot -x 0 -y 0 -z 0.5"
+        output="screen" />
+</launch>
