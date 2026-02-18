@@ -16,3 +16,19 @@ Addis Ababa University – AI Graduate Program
 git clone https://github.com/amanbr86/traveling-ethiopia-ai.git
 cd traveling-ethiopia-ai
 python3 main.py
+
+
+
+# Build workspace (assuming catkin_ws is set up and ros_gazebo symlinked)
+cd ~/catkin_ws
+catkin_make
+source devel/setup.bash
+
+# Terminal 1
+roscore
+
+# Terminal 2
+roslaunch ros_gazebo robot.launch
+
+# Terminal 3
+rosrun ros_gazebo robot_search.py
